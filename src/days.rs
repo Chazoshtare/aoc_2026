@@ -1,0 +1,24 @@
+pub mod day1;
+
+#[cfg(test)]
+mod tests {
+    use std::path::Path;
+
+    use crate::read_input;
+
+    use super::*;
+
+    #[test]
+    fn day1_part1_returns_correct_solution() {
+        let input = read_input(Path::new("inputs/day1.txt"));
+        let solution = day1::solve_part1(&input);
+        assert_eq!(solution, 329571312);
+    }
+
+    #[test]
+    fn day1_part2_returns_correct_solution() {
+        let input = read_input(Path::new("inputs/day1.txt"));
+        let solution = day1::solve_part2(&input);
+        assert_eq!(solution, 158870400);
+    }
+}
