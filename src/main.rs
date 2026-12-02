@@ -1,12 +1,17 @@
 use std::{fs, path::Path};
 
-use crate::days::day1;
+use crate::days::{day1, day2};
 
 mod days;
 mod grid;
 
+type Solver = fn(&str) -> u32;
+
 fn main() {
-    let days = &[(day1::solve_part1, day1::solve_part2)];
+    let days: &[(Solver, Solver)] = &[
+        (day1::solve_part1, day1::solve_part2),
+        (day2::solve_part1, day2::solve_part2),
+    ];
     days.iter().enumerate().for_each(|(i, (part1, part2))| {
         let index = i + 1;
         let input = read_input(Path::new(&format!("inputs/day{index}.txt")));
