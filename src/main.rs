@@ -1,6 +1,6 @@
 use std::{fs, path::Path};
 
-use crate::days::{day1, day2};
+use crate::days::{day1, day2, day3};
 
 mod days;
 mod grid;
@@ -11,6 +11,7 @@ fn main() {
     let days: &[(Solver, Solver)] = &[
         (day1::solve_part1, day1::solve_part2),
         (day2::solve_part1, day2::solve_part2),
+        (day3::solve_part1, day3::solve_part2),
     ];
     days.iter().enumerate().for_each(|(i, (part1, part2))| {
         let index = i + 1;
