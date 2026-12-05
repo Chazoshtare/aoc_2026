@@ -1,6 +1,7 @@
 pub mod day1;
 pub mod day2;
 pub mod day3;
+pub mod day4;
 
 #[cfg(test)]
 mod tests {
@@ -50,5 +51,20 @@ mod tests {
         let input = read_input(Path::new("inputs/day3.txt"));
         let solution = day3::solve_part2(&input);
         assert_eq!(solution, 1968);
+    }
+
+    #[test]
+    fn day4_part1_returns_correct_solution() {
+        let input = read_input(Path::new("inputs/day4.txt"));
+        let solution = day4::solve_part1(&input);
+        assert_eq!(solution, 8132);
+
+    }
+
+    #[test]
+    fn day4_part2_returns_correct_solution() {
+        let input = read_input(Path::new("inputs/day4.txt"));
+        let solution = day4::solve_part2(&input);
+        assert_eq!(solution, 1642);
     }
 }
