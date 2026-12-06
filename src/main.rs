@@ -1,9 +1,10 @@
 use std::{fs, path::Path};
 
-use crate::days::{day1, day2, day3, day4, day5};
+use crate::days::{day1, day2, day3, day4, day5, day6};
 
 mod days;
 mod grid;
+mod graph;
 
 type Solver = fn(&str) -> u32;
 
@@ -14,6 +15,7 @@ fn main() {
         (day3::solve_part1, day3::solve_part2),
         (day4::solve_part1, day4::solve_part2),
         (day5::solve_part1, day5::solve_part2),
+        (day6::solve_part1, day6::solve_part2),
     ];
     days.iter().enumerate().for_each(|(i, (part1, part2))| {
         let index = i + 1;
