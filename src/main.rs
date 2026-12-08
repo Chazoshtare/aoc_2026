@@ -6,16 +6,16 @@ mod days;
 mod grid;
 mod graph;
 
-type Solver = fn(&str) -> u32;
+type Solver = fn(&str) -> String;
 
 fn main() {
     let days: &[(Solver, Solver)] = &[
-        (day1::solve_part1, day1::solve_part2),
-        (day2::solve_part1, day2::solve_part2),
-        (day3::solve_part1, day3::solve_part2),
-        (day4::solve_part1, day4::solve_part2),
-        (day5::solve_part1, day5::solve_part2),
-        (day6::solve_part1, day6::solve_part2),
+        (|i| day1::solve_part1(i).to_string(), |i| day1::solve_part2(i).to_string()),
+        (|i| day2::solve_part1(i).to_string(), |i| day2::solve_part2(i).to_string()),
+        (|i| day3::solve_part1(i).to_string(), |i| day3::solve_part2(i).to_string()),
+        (|i| day4::solve_part1(i).to_string(), |i| day4::solve_part2(i).to_string()),
+        (|i| day5::solve_part1(i).to_string(), |i| day5::solve_part2(i).to_string()),
+        (|i| day6::solve_part1(i).to_string(), |i| day6::solve_part2(i).to_string()),
     ];
     days.iter().enumerate().for_each(|(i, (part1, part2))| {
         let index = i + 1;

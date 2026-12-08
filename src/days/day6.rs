@@ -25,7 +25,7 @@ pub fn solve_part1(input: &str) -> u32 {
     0
 }
 
-pub fn solve_part2(input: &str) -> u32 {
+pub fn solve_part2(input: &str) -> String {
     let connections = parse_input(input);
     let graph = Graph::from_connections(connections);
     let edges = graph.nodes_with_n_edges(3);
@@ -45,10 +45,9 @@ pub fn solve_part2(input: &str) -> u32 {
     let candidates = possible_locations(&graph, &new_known, target);
     if candidates.len() == 1 {
         let (x, y) = candidates.into_iter().next().unwrap();
-        println!("Found solution - node: {target}, coords: {x},{y}");
-        format!("{x}{y}").parse().unwrap()
+        format!("{x},{y}")
     } else {
-        0
+        panic!("multiple solutions found!");
     }
 }
 

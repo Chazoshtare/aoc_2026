@@ -94,6 +94,6 @@ mod tests {
     fn day6_part2_returns_correct_solution() {
         let input = read_input(Path::new("inputs/day6.txt"));
         let solution = day6::solve_part2(&input);
-        assert_eq!(solution, 4553);
+        assert_eq!(solution, "45,53");
     }
 }
